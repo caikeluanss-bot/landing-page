@@ -481,6 +481,30 @@ body.rolou:not(.na-oferta) .barra{visibility:visible;transform:none}
 footer a{display:inline-block;padding:4px 2px}
 @media (max-width:960px){.grade{grid-template-columns:repeat(4,minmax(0,1fr))}.destaques,.pilares{grid-template-columns:minmax(0,1fr)}.leque{order:0}}
 @media (max-width:560px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}.destaques>div{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px}.barra{gap:12px}.barra .p{flex-wrap:wrap;gap:0 8px}}
+
+/* video de apresentacao */
+.vsl{background:linear-gradient(180deg,var(--tinta),var(--noite));padding-block:56px 64px}
+.vsl .wrap{max-width:960px;text-align:center}
+.vsl .sup{margin-bottom:10px}
+.vsl h2{color:#fff;font-size:clamp(26px,4vw,38px);margin:0 0 22px;line-height:1.15}
+.vsl h2 span{color:var(--ouro)}
+.vbox{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#05070d;border:1px solid var(--linha-esc);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.vbox video{width:100%;height:100%;display:block;object-fit:contain;background:#05070d}
+.vplay,.vfim{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(90% 90% at 50% 40%,rgba(24,50,110,.96),rgba(5,7,13,.98));cursor:pointer;border:0;color:#fff;font-family:var(--titulo);width:100%}
+.vplay .tri{width:92px;height:92px;border-radius:50%;background:var(--ouro);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(245,184,46,.18);animation:vp 2s ease-in-out infinite}
+.vplay .tri svg{width:38px;height:38px;fill:#0B0E14;margin-left:6px}
+.vplay b{font-size:20px;font-weight:800}.vplay small{color:var(--nevoa);font-size:14px}
+@keyframes vp{50%{box-shadow:0 0 0 22px rgba(245,184,46,.06)}}
+.vfim{cursor:default;display:none}
+.vfim p{font-size:22px;font-weight:800;margin:0}
+.vfim .acoes{justify-content:center;margin-top:0}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.12);pointer-events:none}
+.vbar i{display:block;height:100%;width:0;background:var(--ouro)}
+.vbox.rodando .vplay,.vbox.fim .vplay{display:none}.vbox.fim .vfim{display:flex}
+.vsl .nota{color:var(--nevoa);font-size:13px;margin-top:14px}
+.vsl .faixa{display:inline-block;background:rgba(245,184,46,.15);color:var(--ouro);border:1px solid rgba(245,184,46,.5);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+@media(max-width:600px){.vsl{padding-block:40px 48px}.vplay .tri{width:72px;height:72px}.vplay b{font-size:17px}.vfim p{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.vplay .tri{animation:none}}
 </style>
 </head>
 <body>
@@ -546,6 +570,26 @@ footer a{display:inline-block;padding:4px 2px}
     <div class="leque" aria-hidden="true"><div class="mascote-fl"><svg viewBox="0 0 264 200"><g class="cab"><circle cx="100" cy="100" r="88" fill="url(#face)" stroke="url(#rim)" stroke-width="8"/><g class="rosto"><g class="olhos"><g class="pp"><ellipse cx="72" cy="104" rx="11" ry="17" fill="#fff" transform="rotate(-6 72 104)"/></g><g class="pp"><ellipse cx="116" cy="102" rx="11" ry="17" fill="#fff" transform="rotate(-6 116 102)"/></g><path class="olho-f" d="M58 110q14-26 28 0M102 108q14-26 28 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g><path d="M104 62q22-14 42-2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path class="boca" d="M90 142q18 10 38-4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path class="boca-f" d="M82 134q26 34 52 0z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></g></g><g class="joia"><path d="M186 132q0-8 8-8V94q0-12 12-12t12 12v30h14q10 0 10 10v34q0 12-12 12h-32q-12 0-12-12z" fill="url(#face)" stroke="url(#rim)" stroke-width="5" stroke-linejoin="round"/><path d="M194 144h48M194 160h48" stroke="#F5B82E" stroke-width="3" stroke-linecap="round" opacity=".55"/></g></svg></div>
       <img data-capa="a1" alt="" width="480" height="720"><img data-capa="a2" alt="" width="480" height="720"><img data-capa="a6" alt="" width="480" height="720">
     </div>
+  </div>
+</section>
+
+<section class="vsl band" id="video">
+  <div class="wrap">
+    <div class="sup">Em 1 minuto</div>
+    <h2>Veja o que tem <span>dentro do curso</span></h2>
+    <div class="vbox" id="vbox">
+      <video id="vid" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback" tabindex="-1" src="video-curso.mp4"></video>
+      <button class="vplay" id="vplay" type="button" aria-label="Assistir ao vídeo de 1 minuto">
+        <span class="tri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>
+        <b>Clique para assistir</b><small>Menos de 1 minuto, com som</small>
+      </button>
+      <div class="vfim" id="vfim">
+        <p>Pronto para começar?</p>
+        <div class="acoes"><a class="btn pulsa" href="https://pay.kiwify.com.br/SazbU24" target="_blank" rel="noopener">Quero entrar no método</a><button class="btn sec" type="button" id="vagain">Assistir de novo</button></div>
+      </div>
+      <div class="vbar" aria-hidden="true"><i id="vprog"></i></div>
+    </div>
+    <p class="nota">Oferta de lançamento: <span data-preco="lancamento">R$&nbsp;97,00</span> ou <span data-parcela="n"></span>x de <span data-parcela="v"></span>. O preço sobe depois do lançamento.</p>
   </div>
 </section>
 
@@ -1060,5 +1104,19 @@ document.querySelectorAll('[data-car]').forEach(function(car){
 })();
 </script>
 
+<script>
+(function(){
+var v=document.getElementById('vid'),box=document.getElementById('vbox'),pl=document.getElementById('vplay'),pg=document.getElementById('vprog');
+if(!v)return;
+var last=0,seeking=false;
+pl.addEventListener('click',function(){v.currentTime=0;last=0;box.classList.remove('fim');box.classList.add('rodando');v.play().catch(function(){box.classList.remove('rodando')});});
+v.addEventListener('timeupdate',function(){if(!seeking&&v.currentTime>=last)last=v.currentTime;if(v.duration)pg.style.width=(100*v.currentTime/v.duration)+'%'});
+v.addEventListener('seeking',function(){if(v.currentTime>last+0.35){v.currentTime=last}});
+v.addEventListener('ended',function(){box.classList.add('fim');box.classList.remove('rodando');pg.style.width='100%'});
+document.getElementById('vagain').addEventListener('click',function(){pl.click()});
+v.addEventListener('contextmenu',function(e){e.preventDefault()});
+v.addEventListener('click',function(){if(v.paused&&box.classList.contains('rodando'))v.play();else if(box.classList.contains('rodando'))v.pause()});
+})();
+</script>
 </body>
 </html>
